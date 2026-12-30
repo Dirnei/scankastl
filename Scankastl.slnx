@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Scankastl/Scankastl.csproj" />
+    <Project Path="src/Scankastl.Simulator/Scankastl.Simulator.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Scankastl.Tests/Scankastl.Tests.csproj" />
+  </Folder>
+</Solution>
