@@ -48,7 +48,8 @@ public sealed class PageProcessor(FileStore files, string languages) : IPageProc
     public async Task CreatePdfAsync(Guid documentId, IReadOnlyList<Page> pages, CancellationToken ct)
     {
         var pdf = files.PdfPath(documentId);
-        var output = pdf + FileStore.TemporaryExtension;
+        // Ubuntu's AppArmor profile only lets qpdf write files that end in .pdf.
+        var output = pdf + FileStore.TemporaryExtension + ".pdf";
         string[] arguments = ["--empty", "--pages", .. pages.Select(p => files.PagePath(p, PageFile.Pdf)), "--", output];
         await CommandLineTool.RunAsync("qpdf", arguments, JoinLimit, ct, otherGoodExitCodes: 3); // 3: worked, with warnings.
         File.Move(output, pdf, overwrite: true);
